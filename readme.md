@@ -5,7 +5,7 @@
 Aerial terrain classification tool that maps satellite/aerial RGB imagery to 14 **CORINE Land Cover** classes using unsupervised machine learning and classical computer vision.
 </div>
 
-> CVIP Project — Sem 6 | Arjun Sharma, Ansh Deshwal, Aryan Deshpande, Archi
+> CVIP Project — Sem 6 | Arjun Sharma
 
 ---
 
