@@ -1,5 +1,5 @@
 # TerrainScope Aerial Terrain Mapping
-# Authors: Arjun Sharma, Ansh Deshwal, Archi and Aryan Deshpande
+# Authors: Arjun Sharma
 # pip install -r requirements.txt
 # To run: streamlit run terrainscope.py
 # ─────────────────────────────────────────────────────────────────────────────
