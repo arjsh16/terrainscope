@@ -2,7 +2,7 @@
 
 Aerial terrain classification and unsupervised parameter optimization tool that maps satellite and aerial RGB imagery to 14 **CORINE Land Cover** classes using classical computer vision and unsupervised machine learning.
 
-> CVIP Project — Sem 6 | Arjun Sharma, Ansh Deshwal, Archi, and Aryan Deshpande
+> CVIP Project — Sem 6 | Arjun Sharma
 
 ---
 
@@ -35,34 +35,32 @@ The goal of TerrainScope is to produce clean, interpretable, reproducible **14-c
 
 ## 4. Project Architecture
 
-```text
-+-------------------------------------------------------------------+
-|                        terrainscope.py                            |
-|  Streamlit Frontend | Live 4-Stage Telemetry | Charts & Exports   |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                     terrainscope_engine.py                        |
-|                                                                   |
-|  [Stage 1] Texture-Gated Watershed Water Optimizer                |
-|            (clear + dark/turbid seeds, Sobel ridges, hole filter) |
-|                               |                                   |
-|  [Stage 2] DWT Wavelet Basis & K-Means Optimizer                  |
-|            (9-D features: NDIs + HSV + DWT -> Chord-Elbow R^2)    |
-|                               |                                   |
-|  [Stage 3] Sato-Ridge + Hough Road & Bridge Optimizer             |
-|            (tubeness -> skeleton -> HoughLinesP -> normal check)  |
-|                               |                                   |
-|  [Stage 4] Full-Resolution K-Means -> 14 CORINE Classes           |
-|            (centroid mapping + water & road/bridge overrides)     |
-+-------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    IN["1. Input: Raw RGB Satellite or Aerial Image (.jpg, .png, .tif)"]
+    PRE["2. Preprocessing: Convert to RGB, Lanczos Resize (max side <= 512 px), Normalize [0, 1], Compute 3x3 Local Std & Stabilized Spectral Ratios"]
+
+    subgraph CORE["3. How TerrainScope Classifies Terrain (Auto-Tune + CV Pipeline)"]
+        direction TB
+        S1["Stage 1 - Watershed Water Segmentation: Clear + Dark/Turbid Seeds, Sobel Gradient Ridges, Size-Bounded Hole Fill"]
+        S2["Stage 2 - Wavelet & 9-Feature Extraction: NDI_GR, NDI_BG, NDI_RB, Brightness, HSV S/V, 2-Level DWT (E_high, E_low, E_ratio)"]
+        S3["Stage 3 - Unsupervised K-Means + Chord-Elbow: StandardScaler + Sweep k=10..30 via R^2 & Silhouette, Map Centroids to 14 CORINE Classes"]
+        S4["Stage 4 - Sato-Ridge + Hough Roads & Bridges: Multi-Scale Tubeness -> 1-px Skeleton -> HoughLinesP -> Bridge & Shoreline Normal Check"]
+        S5["Final Fusion: Apply Watershed Water (ID 13) & Road/Bridge (ID 3) Specialist Overrides"]
+        S1 --> S2 --> S3 --> S5
+        S1 --> S4 --> S5
+    end
+
+    OUT["4. Output: 14-Class CORINE Map, Optimal Parameters & Quality Scores, Coverage Chart & Table, PNG / CSV / JSON Exports"]
+
+    IN --> PRE --> CORE --> OUT
 ```
 
 ### Repository Files
 - `terrainscope.py` — Streamlit UI, Auto-Tune / Manual mode switch, live 4-stage "Model at Work" progress monitor, parameter summary tables, visualizations, and PNG/CSV/JSON exports.
 - `terrainscope_engine.py` — Core computer vision pipeline, 9-feature extractor, Watershed water segmenter, Sato + Hough road/bridge detector, K-Means CORINE mapper, and `run_auto_tune` optimizer.
 - `requirements.txt` — Python package dependencies.
+- `.gitignore` — Excludes Python caches, virtual environments, OS/IDE files, and generated exports from version control.
 - `images/` — Sample aerial/satellite test imagery (`1.jpeg`, `2.jpg`, `3.jpeg`).
 
 ---

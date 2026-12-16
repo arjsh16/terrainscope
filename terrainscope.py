@@ -1,5 +1,5 @@
 # TerrainScope Aerial Terrain Mapping
-# Authors: Arjun Sharma, Ansh Deshwal, Archi, Aryan Deshpande
+# Author: Arjun Sharma
 # pip install -r requirements.txt
 # To run: streamlit run terrainscope.py
 # ─────────────────────────────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ last_tuned: dict = st.session_state.get("last_tuned_params", {})
 with st.sidebar:
     st.title("TerrainScope")
     st.caption("Image processing & Auto-Tune engine")
-    st.caption("By Arjun Sharma, Ansh Deshwal, Archi and Aryan Deshpande - CVIP Project")
+    st.caption("By Arjun Sharma - CVIP Project")
     st.divider()
 
     mode = st.radio(
